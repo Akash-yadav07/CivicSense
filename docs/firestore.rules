@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAuthority() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'AUTHORITY';
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAuthority());
+      allow create, update: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /reports/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.reporterId == request.auth.uid;
+      // Authorities can change anything; citizens only the fields needed for
+      // duplicate merging (support count) and verify / reopen.
+      allow update: if isAuthority() || (signedIn() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['supportCount','supporterIds','priorityScore','status','updatedAt',
+           'history','reopenCount','resolutionImageUrl']));
+      allow delete: if false;
+    }
+  }
+}

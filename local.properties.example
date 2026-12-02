@@ -1,0 +1,9 @@
+## Copy these lines into the local.properties file that Android Studio creates
+## (it already contains sdk.dir). Never commit local.properties.
+
+# Google AI Studio key -> https://aistudio.google.com/apikey  (used for image validation / classification)
+GEMINI_API_KEY=AQ.Ab8RN6LkeggVbyLbl1ceiwNVQU1dPuYpC3_Qjxu93ARQTkRfUQ
+# Optional: vision-capable Gemini model name
+GEMINI_MODEL=gemini-2.5-flash
+# Optional: code a person must type at sign-up to get the Authority role
+AUTHORITY_CODE=CIVIC-ADMIN-2026

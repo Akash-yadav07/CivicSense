@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "679451955030",
+    "project_id": "civicsense-d15ec",
+    "storage_bucket": "civicsense-d15ec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:679451955030:android:a1b1e025c8b99cebd810f7",
+        "android_client_info": {
+          "package_name": "com.civicsense.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSHEbDFE8Rp748VwKwa-yhzr7-j-rZ6BQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
